@@ -1,7 +1,7 @@
 <body>
 <p>The <b>jessop</b> project provides multi-language templates in the style of Java Server Pages.
 
-<h3>Syntax</h3>
+<h1>Syntax</h1>
 
 <p>The jessop syntax should be familiar to anyone who has written JSPs. A jessop
 <b>source script</b> may contain
@@ -29,7 +29,7 @@ so that runtime errors that occur in the target language script can be easily tr
 corresponding line in the source script. Some target languages, such as python, have overly strict
 whitespace conventions, and so line numbers may not be preserved in all cases. 
 
-<h3>Declarations</h3>
+<h1>Declarations</h1>
 
 <p><b>Declarations</b> consist of any text within a <code>&lt;%@ ... %&gt;</code> block.
 
@@ -93,7 +93,7 @@ ENGINE_SCOPE bindings, otherwise jessop-defined defaults will apply.
 </table>   
 
 
-<h3>Unprocessed text</h3>
+<h1>Unprocessed text</h1>
 
 <p><b>Unprocessed text</b> consists of any text that appears in the jessop source that is not
 contained in a declaration, expression, or scriptlet.
@@ -111,7 +111,7 @@ will be converted into
 <pre>out.print('Lovely day isn\'t it\n');</pre>
 
 
-<h3>Expressions</h3>
+<h1>Expressions</h1>
 
 <p><b>Expressions</b> consist of any text within a <code>&lt;%= ... %&gt;</code> block.
 
@@ -128,7 +128,7 @@ will be converted into
 
 
 
-<h3>Scriptlets</h3>
+<h1>Scriptlets</h1>
 
 <p><b>Scriptlets</b> consist of any text within a <code>&lt;% ... %&gt;</code> block.
 
@@ -153,7 +153,7 @@ the JVM via a System.exit() call.
 <p>If you are running scripts defined by other users and do wish to restrict what 
 actions a scriptlet may perform, run the ScriptEngine within a SecurityManager.
 
-<h3>More information</h3>
+<h1>More information</h1>
 
 <p>There's probably a much more opinionated post on this somewhere on the  
 <a target="_top" href="http://www.randomnoun.com/wp/2016/07/04/2897/">randomnoun blog</a>. 

@@ -56,7 +56,7 @@ public class DefaultDeclarationTest extends TestCase {
     /**
      * Returns the HTML-escaped form of a string. The <code>&amp;</code>,
      * <code>&lt;</code>, <code>&gt;</code>, and <code>"</code> characters are converted to
-     * <code>&amp;amp;</code>, <code>&amp;lt;<code>, <code>&amp;gt;<code>, and
+     * <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code>, and
      * <code>&amp;quot;</code> respectively.
      *
      * @param string the string to convert

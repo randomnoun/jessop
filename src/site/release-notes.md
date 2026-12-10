@@ -1,3 +1,3 @@
 ## Updates
 
-* restrict graal engines by default
+* javadoc errors only

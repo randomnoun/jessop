@@ -1,3 +1,15 @@
+# 2.1.2
+
+## Updates
+
+* javadoc errors only
+
+# 2.1.1
+
+## Updates
+
+* restrict graal engines by default
+
 # 2.1.0
 
 ## Updates
