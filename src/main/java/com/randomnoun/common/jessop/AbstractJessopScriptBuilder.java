@@ -75,10 +75,23 @@ public abstract class AbstractJessopScriptBuilder implements JessopScriptBuilder
 		m = declAttrPattern.matcher(s);
 
 		if ("jessop".equals(declType)) {
+			// under a host access policy, scripts can't select a non-graaljs engine (which wouldn't apply the policy),
+			// or name converter classes (which are instantiated by name)
+			boolean restricted = declarations != null && declarations.isRestricted();
 			while (m.find()) {
 				// do something
 				String attrName = m.group(1);
 				String attrValue = m.group(2);
+				if (restricted) {
+					if ((attrName.equals("language") && !attrValue.equals(JessopScriptEngine.JESSOP_DEFAULT_LANGUAGE)) ||
+						(attrName.equals("engine") && !JessopScriptEngine.isGraalJsEngine(attrValue)) ||
+						attrName.equals("exceptionConverter") ||
+						attrName.equals("bindingsConverter"))
+					{
+						throw new ScriptException("jessop declaration " + attrName + "=\"" + attrValue +
+							"\" is not permitted in restricted scripts", null, line);
+					}
+				}
 				if (attrName.equals("language")) {
 					// change the JessopScriptBuilder based on the language
 					// the registry of ScriptBuilders is kept in the EngineFactory

@@ -37,7 +37,25 @@ public class JessopDeclarations {
 	String filename;
 	boolean suppressEol = false;
 	boolean compileTarget = true;
-	
+
+	/** true if the script is restricted by a host access policy ( i.e. {@link JessopScriptEngine#JESSOP_GRAAL_HOST_ACCESS} is not <code>HostAccess.ALL</code> ). When set, declarations
+	 * that could select a different engine, language or converter class are rejected. This cannot be set by
+	 * a jessop declaration. */
+	boolean restricted = false;
+
+	/** Returns true if this script is being compiled under a restricted {@link JessopScriptEngine#JESSOP_GRAAL_HOST_ACCESS} policy
+	 *
+	 * @return true if this script is being compiled under a host access policy
+	 */
+	public boolean isRestricted() {
+		return restricted;
+	}
+
+	// package-private; only set by JessopScriptEngine
+	void setRestricted(boolean restricted) {
+		this.restricted = restricted;
+	}
+
 	public boolean isSuppressEol() {
 		return suppressEol;
 	}

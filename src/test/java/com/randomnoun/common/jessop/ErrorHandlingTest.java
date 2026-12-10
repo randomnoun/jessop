@@ -118,6 +118,8 @@ public class ErrorHandlingTest extends TestCase {
 	/*
 	public void testJessopCompile() throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		engine.put(JessopScriptEngine.FILENAME, "test.jessop");
 		Bindings b = engine.createBindings();
@@ -143,6 +145,8 @@ public class ErrorHandlingTest extends TestCase {
 	
 	public void _testScript(String input, int expectedLine) {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		engine.put(JessopScriptEngine.FILENAME, "test.jessop");
 		Bindings b = engine.createBindings();

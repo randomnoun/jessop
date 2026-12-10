@@ -126,6 +126,8 @@ public class JessopTest extends TestCase {
 	
 	public void testJessopCompile() throws ScriptException {
 		Compilable engine = (Compilable) new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		
 		CompiledScript script = engine.compile(JAVASCRIPT_COUNTING_SCRIPT);
@@ -139,6 +141,8 @@ public class JessopTest extends TestCase {
 
 	public void _testScript(String input) throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		logger.info("jessop input: " + input);
 		logger.info("target language source: " + getSource(engine, input));

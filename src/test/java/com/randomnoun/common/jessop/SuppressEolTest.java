@@ -92,6 +92,8 @@ public class SuppressEolTest extends TestCase {
 	
 	public void testJessop1() throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		logger.info("Start eval");
 		engine.eval(JAVASCRIPT_COUNTING_SCRIPT);
@@ -100,6 +102,8 @@ public class SuppressEolTest extends TestCase {
 	
 	public void testJessopCompile() throws ScriptException {
 		Compilable engine = (Compilable) new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		
 		CompiledScript script = engine.compile(JAVASCRIPT_COUNTING_SCRIPT);
@@ -113,6 +117,8 @@ public class SuppressEolTest extends TestCase {
 
 	public void testJessopLua() throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		logger.info("lua source: " + ((JessopCompiledScript) (((Compilable) engine).compile(LUA_COUNTING_SCRIPT))).getSource());
 		
@@ -128,6 +134,8 @@ public class SuppressEolTest extends TestCase {
 		
 		// can either specify the language here (e.g. jessop-rhino), or just 'jessop' to get language from the script itself
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		logger.info("python source: " + getSource(engine, PYTHON_COUNTING_SCRIPT_1));
 		
@@ -141,6 +149,8 @@ public class SuppressEolTest extends TestCase {
 		// see http://stackoverflow.com/questions/30443537/how-do-i-fix-unsupportedcharsetexception-in-eclipse-kepler-luna-with-jython-pyde
 		System.setProperty("python.console.encoding", "UTF-8");
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		logger.info("python source: " + getSource(engine, PYTHON_COUNTING_SCRIPT_2));
 		
@@ -151,6 +161,8 @@ public class SuppressEolTest extends TestCase {
 	
 	public void testJessopBeanshell() throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		System.out.println("java source: " + getSource(engine, JAVA_COUNTING_SCRIPT));
 		
@@ -161,6 +173,8 @@ public class SuppressEolTest extends TestCase {
 
 	public void testJessopLisp() throws ScriptException {
 		ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");
+		// these tests use non-javascript languages and java interop, so are run as trusted scripts
+		((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);
 		if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }
 		System.out.println("lisp source: " + getSource(engine, LISP_COUNTING_SCRIPT));
 		

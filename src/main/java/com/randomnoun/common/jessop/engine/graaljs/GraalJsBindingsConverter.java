@@ -18,14 +18,38 @@ import com.randomnoun.common.jessop.JessopBindingsConverter;
 
 public class GraalJsBindingsConverter implements JessopBindingsConverter {
 
+	/** Prefix of graaljs 'magic' bindings, which set Context options when the polyglot Context is created */
+	private static final String GRAALJS_MAGIC_BINDINGS_PREFIX = "polyglot.";
+
+	/** if true, sets the 'polyglot.js.allowAllAccess' magic binding; if false, removes all magic bindings */
+	private final boolean allowAllAccess;
+
+	/** Create a bindings converter that grants scripts full access to the host (the historical behaviour) */
+	public GraalJsBindingsConverter() {
+		this(true);
+	}
+
+	/** Create a bindings converter
+	 *
+	 * @param allowAllAccess if true, sets the 'polyglot.js.allowAllAccess' magic binding. If false, removes
+	 *   any 'polyglot.*' magic bindings so that they can't override the Context's host access policy.
+	 */
+	public GraalJsBindingsConverter(boolean allowAllAccess) {
+		this.allowAllAccess = allowAllAccess;
+	}
+
 	@Override
 	public Bindings toScriptBindings(ScriptEngine engine,
 			ScriptContext newContext, Bindings bindings, int engineScope) {
 
 		// return the same bindings and add a few graaljs-specific properties
 		// see https://github.com/graalvm/graaljs/blob/master/docs/user/ScriptEngine.md
-		bindings.put("polyglot.js.allowAllAccess", true);
-		
+		if (allowAllAccess) {
+			bindings.put("polyglot.js.allowAllAccess", true);
+		} else {
+			bindings.keySet().removeIf(k -> k.startsWith(GRAALJS_MAGIC_BINDINGS_PREFIX));
+		}
+
 		// return bindings;
 		// Bindings newBindings = engine.createBindings();
 		// bindings.put("polyglot.js.allowAllAccess", true);
