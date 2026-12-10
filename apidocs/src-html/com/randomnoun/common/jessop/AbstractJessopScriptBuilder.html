@@ -88,145 +88,158 @@
 <span class="source-line-no">075</span><span id="line-75">                m = declAttrPattern.matcher(s);</span>
 <span class="source-line-no">076</span><span id="line-76"></span>
 <span class="source-line-no">077</span><span id="line-77">                if ("jessop".equals(declType)) {</span>
-<span class="source-line-no">078</span><span id="line-78">                        while (m.find()) {</span>
-<span class="source-line-no">079</span><span id="line-79">                                // do something</span>
-<span class="source-line-no">080</span><span id="line-80">                                String attrName = m.group(1);</span>
-<span class="source-line-no">081</span><span id="line-81">                                String attrValue = m.group(2);</span>
-<span class="source-line-no">082</span><span id="line-82">                                if (attrName.equals("language")) {</span>
-<span class="source-line-no">083</span><span id="line-83">                                        // change the JessopScriptBuilder based on the language</span>
-<span class="source-line-no">084</span><span id="line-84">                                        // the registry of ScriptBuilders is kept in the EngineFactory</span>
-<span class="source-line-no">085</span><span id="line-85">                                        JessopScriptEngineFactory jsf = (JessopScriptEngineFactory) tokeniser.jse.getFactory();</span>
-<span class="source-line-no">086</span><span id="line-86">                                        JessopScriptBuilder newBuilder = jsf.getJessopScriptBuilderForLanguage(attrValue);</span>
-<span class="source-line-no">087</span><span id="line-87">                                        newBuilder.setPrintWriter(pw);</span>
-<span class="source-line-no">088</span><span id="line-88">                                        newBuilder.setTokeniserAndDeclarations(tokeniser, declarations);   // pass on tokeniser state and declarations to new jsb</span>
-<span class="source-line-no">089</span><span id="line-89">                                        tokeniser.setJessopScriptBuilder(newBuilder);       // tokeniser should use this jsb from this point on</span>
-<span class="source-line-no">090</span><span id="line-90">                                        // should probably wait until all attributes are parsed, but hey</span>
-<span class="source-line-no">091</span><span id="line-91">                                        //if (declarations.engine==null) { </span>
-<span class="source-line-no">092</span><span id="line-92">                                                declarations.engine = newBuilder.getDefaultScriptEngineName();</span>
-<span class="source-line-no">093</span><span id="line-93">                                                declarations.exceptionConverter = newBuilder.getDefaultExceptionConverterClassName();</span>
-<span class="source-line-no">094</span><span id="line-94">                                                declarations.bindingsConverter = newBuilder.getDefaultBindingsConverterClassName();</span>
-<span class="source-line-no">095</span><span id="line-95">                                        //}</span>
-<span class="source-line-no">096</span><span id="line-96">                                        </span>
-<span class="source-line-no">097</span><span id="line-97">                                        /*</span>
-<span class="source-line-no">098</span><span id="line-98">                                        JessopScriptBuilder newBuilder;</span>
-<span class="source-line-no">099</span><span id="line-99">                                        if (attrValue.equals("javascript")) {</span>
-<span class="source-line-no">100</span><span id="line-100">                                                newBuilder = new JavascriptJessopScriptBuilder(); </span>
-<span class="source-line-no">101</span><span id="line-101">                                                newBuilder.setPrintWriter(pw);</span>
-<span class="source-line-no">102</span><span id="line-102">                                                newBuilder.setTokeniser(tokeniser, declarations);   // pass on tokeniser state and declarations to new jsb</span>
-<span class="source-line-no">103</span><span id="line-103">                                                tokeniser.setJessopScriptBuilder(newBuilder);       // tokeniser should use this jsb from this point on</span>
-<span class="source-line-no">104</span><span id="line-104">                                                if (declarations.engine==null) { declarations.engine = "rhino"; }  // default engine for javascript</span>
-<span class="source-line-no">105</span><span id="line-105">        </span>
-<span class="source-line-no">106</span><span id="line-106">                                        } else if (attrValue.equals("java")) {</span>
-<span class="source-line-no">107</span><span id="line-107">                                                newBuilder = new JavaJessopScriptBuilder(); </span>
-<span class="source-line-no">108</span><span id="line-108">                                                newBuilder.setPrintWriter(pw);</span>
-<span class="source-line-no">109</span><span id="line-109">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
-<span class="source-line-no">110</span><span id="line-110">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
-<span class="source-line-no">111</span><span id="line-111">                                                if (declarations.engine==null) { declarations.engine = "beanshell"; }  // default engine for java</span>
-<span class="source-line-no">112</span><span id="line-112">        </span>
-<span class="source-line-no">113</span><span id="line-113">                                        } else if (attrValue.equals("lua")) {</span>
-<span class="source-line-no">114</span><span id="line-114">                                                newBuilder = new LuaJessopScriptBuilder(); </span>
-<span class="source-line-no">115</span><span id="line-115">                                                newBuilder.setPrintWriter(pw);</span>
-<span class="source-line-no">116</span><span id="line-116">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
-<span class="source-line-no">117</span><span id="line-117">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
-<span class="source-line-no">118</span><span id="line-118">                                                if (declarations.engine==null) { declarations.engine = "luaj"; }  // default engine for lua</span>
-<span class="source-line-no">119</span><span id="line-119">        </span>
-<span class="source-line-no">120</span><span id="line-120">                                        } else if (attrValue.equals("python") || attrValue.equals("python2")) {</span>
-<span class="source-line-no">121</span><span id="line-121">                                                newBuilder = new Python2JessopScriptBuilder(); </span>
-<span class="source-line-no">122</span><span id="line-122">                                                newBuilder.setPrintWriter(pw);</span>
-<span class="source-line-no">123</span><span id="line-123">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
-<span class="source-line-no">124</span><span id="line-124">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
-<span class="source-line-no">125</span><span id="line-125">                                                if (declarations.engine==null) { declarations.engine = "jython"; }  // default engine for lua</span>
-<span class="source-line-no">126</span><span id="line-126">        </span>
-<span class="source-line-no">127</span><span id="line-127">                                        } else {</span>
-<span class="source-line-no">128</span><span id="line-128">                                                throw new IllegalArgumentException("Unknown language '" + attrValue + "'");</span>
-<span class="source-line-no">129</span><span id="line-129">                                        }</span>
-<span class="source-line-no">130</span><span id="line-130">                                        */</span>
-<span class="source-line-no">131</span><span id="line-131">                                        </span>
-<span class="source-line-no">132</span><span id="line-132">                                } else if (attrName.equals("engine")) {</span>
-<span class="source-line-no">133</span><span id="line-133">                                        // if we're changing engines, this will reset the default exception converter.</span>
-<span class="source-line-no">134</span><span id="line-134">                                        // we may want to keep a registry of engine names -&gt; ExceptionConverters</span>
-<span class="source-line-no">135</span><span id="line-135">                                        // at a later stage</span>
-<span class="source-line-no">136</span><span id="line-136">                                        if (!attrValue.equals(declarations.getEngine())) {</span>
-<span class="source-line-no">137</span><span id="line-137">                                                declarations.setExceptionConverter(null);</span>
-<span class="source-line-no">138</span><span id="line-138">                                        }</span>
-<span class="source-line-no">139</span><span id="line-139">                                        declarations.setEngine(attrValue);</span>
-<span class="source-line-no">140</span><span id="line-140">                                        </span>
-<span class="source-line-no">141</span><span id="line-141">                                } else if (attrName.equals("suppressEol")) {</span>
-<span class="source-line-no">142</span><span id="line-142">                                        declarations.setSuppressEol(Boolean.valueOf(attrValue));</span>
-<span class="source-line-no">143</span><span id="line-143">        </span>
-<span class="source-line-no">144</span><span id="line-144">                                } else if (attrName.equals("compileTarget")) {</span>
-<span class="source-line-no">145</span><span id="line-145">                                        declarations.setCompileTarget(Boolean.valueOf(attrValue));</span>
-<span class="source-line-no">146</span><span id="line-146">        </span>
-<span class="source-line-no">147</span><span id="line-147">                                } else if (attrName.equals("filename")) {</span>
-<span class="source-line-no">148</span><span id="line-148">                                        declarations.setFilename(attrValue);</span>
-<span class="source-line-no">149</span><span id="line-149">        </span>
-<span class="source-line-no">150</span><span id="line-150">                                } else if (attrName.equals("exceptionConverter")) {</span>
-<span class="source-line-no">151</span><span id="line-151">                                        declarations.setExceptionConverter(attrValue);</span>
-<span class="source-line-no">152</span><span id="line-152">        </span>
-<span class="source-line-no">153</span><span id="line-153">                                } else if (attrName.equals("bindingsConverter")) {</span>
-<span class="source-line-no">154</span><span id="line-154">                                        declarations.setBindingsConverter(attrValue);</span>
-<span class="source-line-no">155</span><span id="line-155">        </span>
-<span class="source-line-no">156</span><span id="line-156">                                }</span>
-<span class="source-line-no">157</span><span id="line-157">                                logger.debug("Found attr " + m.group(1) + "," + m.group(2));</span>
-<span class="source-line-no">158</span><span id="line-158">                        }</span>
-<span class="source-line-no">159</span><span id="line-159">                }</span>
-<span class="source-line-no">160</span><span id="line-160">        }</span>
-<span class="source-line-no">161</span><span id="line-161">        </span>
-<span class="source-line-no">162</span><span id="line-162">        @Override</span>
-<span class="source-line-no">163</span><span id="line-163">        public abstract void emitText(int line, String s);</span>
-<span class="source-line-no">164</span><span id="line-164">        </span>
-<span class="source-line-no">165</span><span id="line-165">        @Override</span>
-<span class="source-line-no">166</span><span id="line-166">        public abstract void emitExpression(int line, String s);</span>
-<span class="source-line-no">167</span><span id="line-167">        </span>
-<span class="source-line-no">168</span><span id="line-168">        @Override</span>
-<span class="source-line-no">169</span><span id="line-169">        public abstract void emitScriptlet(int line, String s);</span>
-<span class="source-line-no">170</span><span id="line-170">        </span>
-<span class="source-line-no">171</span><span id="line-171">        @Override</span>
-<span class="source-line-no">172</span><span id="line-172">        public String getDefaultExceptionConverterClassName() {</span>
-<span class="source-line-no">173</span><span id="line-173">                return null;</span>
-<span class="source-line-no">174</span><span id="line-174">        }</span>
-<span class="source-line-no">175</span><span id="line-175"></span>
-<span class="source-line-no">176</span><span id="line-176">        @Override</span>
-<span class="source-line-no">177</span><span id="line-177">        public String getDefaultBindingsConverterClassName() {</span>
-<span class="source-line-no">178</span><span id="line-178">                return null;</span>
-<span class="source-line-no">179</span><span id="line-179">        }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">        /** Conditionally remove the first newline from the supplied string.</span>
-<span class="source-line-no">182</span><span id="line-182">         * </span>
-<span class="source-line-no">183</span><span id="line-183">         * &lt;p&gt;This method is used to perform &lt;code&gt;suppressEol&lt;/code&gt; declaration processing.</span>
-<span class="source-line-no">184</span><span id="line-184">         * </span>
-<span class="source-line-no">185</span><span id="line-185">         * &lt;p&gt;When the &lt;code&gt;suppressEol&lt;/code&gt; declaration is &lt;code&gt;true&lt;/code&gt;, and the text to be emitted by the output script</span>
-<span class="source-line-no">186</span><span id="line-186">         * immediately follows a scriptlet and begins with a newline (or whitespace followed by a newline), </span>
-<span class="source-line-no">187</span><span id="line-187">         * then we want to remove that (whitespace and) newline.</span>
-<span class="source-line-no">188</span><span id="line-188">         * </span>
-<span class="source-line-no">189</span><span id="line-189">         * &lt;p&gt;If there are non-whitespace characters before the first newline, then it is not suppressed.</span>
-<span class="source-line-no">190</span><span id="line-190">         * </span>
-<span class="source-line-no">191</span><span id="line-191">         * @param s text which is to be emitted by the output script</span>
-<span class="source-line-no">192</span><span id="line-192">         * @param suppressEol if true, remove the beginning whitespace and newline, if it exists.</span>
-<span class="source-line-no">193</span><span id="line-193">         * </span>
-<span class="source-line-no">194</span><span id="line-194">         * @return the supplied string, with the first newline conditionally removed</span>
-<span class="source-line-no">195</span><span id="line-195">         */</span>
-<span class="source-line-no">196</span><span id="line-196">        protected String suppressEol(String s, boolean suppressEol) {</span>
-<span class="source-line-no">197</span><span id="line-197">                // ok. if s starts with a newline, </span>
-<span class="source-line-no">198</span><span id="line-198">                // *and* suppressEol is true,</span>
-<span class="source-line-no">199</span><span id="line-199">                // *and* this text is being emitted on a line that has nothing but expressions (and whitespace), </span>
-<span class="source-line-no">200</span><span id="line-200">                // then suppress the newline.</span>
-<span class="source-line-no">201</span><span id="line-201">                if (s.indexOf("\n")!=-1 &amp;&amp; suppressEol) {</span>
-<span class="source-line-no">202</span><span id="line-202">                        boolean isFirstLineJustWhitespace = true;</span>
-<span class="source-line-no">203</span><span id="line-203">                        int pos = 0;</span>
-<span class="source-line-no">204</span><span id="line-204">                        while (pos&lt;s.length() &amp;&amp; isFirstLineJustWhitespace) {</span>
-<span class="source-line-no">205</span><span id="line-205">                                char ch = s.charAt(pos);</span>
-<span class="source-line-no">206</span><span id="line-206">                                if (ch=='\n') { pos++; break; }</span>
-<span class="source-line-no">207</span><span id="line-207">                                if (!Character.isWhitespace(ch)) { isFirstLineJustWhitespace = false; break; }</span>
-<span class="source-line-no">208</span><span id="line-208">                                pos++;</span>
-<span class="source-line-no">209</span><span id="line-209">                        }</span>
-<span class="source-line-no">210</span><span id="line-210">                        if (isFirstLineJustWhitespace) {</span>
-<span class="source-line-no">211</span><span id="line-211">                                s = s.substring(pos);</span>
-<span class="source-line-no">212</span><span id="line-212">                        }</span>
-<span class="source-line-no">213</span><span id="line-213">                }</span>
-<span class="source-line-no">214</span><span id="line-214">                return s;</span>
-<span class="source-line-no">215</span><span id="line-215">        }</span>
-<span class="source-line-no">216</span><span id="line-216">}</span>
+<span class="source-line-no">078</span><span id="line-78">                        // under a host access policy, scripts can't select a non-graaljs engine (which wouldn't apply the policy),</span>
+<span class="source-line-no">079</span><span id="line-79">                        // or name converter classes (which are instantiated by name)</span>
+<span class="source-line-no">080</span><span id="line-80">                        boolean restricted = declarations != null &amp;&amp; declarations.isRestricted();</span>
+<span class="source-line-no">081</span><span id="line-81">                        while (m.find()) {</span>
+<span class="source-line-no">082</span><span id="line-82">                                // do something</span>
+<span class="source-line-no">083</span><span id="line-83">                                String attrName = m.group(1);</span>
+<span class="source-line-no">084</span><span id="line-84">                                String attrValue = m.group(2);</span>
+<span class="source-line-no">085</span><span id="line-85">                                if (restricted) {</span>
+<span class="source-line-no">086</span><span id="line-86">                                        if ((attrName.equals("language") &amp;&amp; !attrValue.equals(JessopScriptEngine.JESSOP_DEFAULT_LANGUAGE)) ||</span>
+<span class="source-line-no">087</span><span id="line-87">                                                (attrName.equals("engine") &amp;&amp; !JessopScriptEngine.isGraalJsEngine(attrValue)) ||</span>
+<span class="source-line-no">088</span><span id="line-88">                                                attrName.equals("exceptionConverter") ||</span>
+<span class="source-line-no">089</span><span id="line-89">                                                attrName.equals("bindingsConverter"))</span>
+<span class="source-line-no">090</span><span id="line-90">                                        {</span>
+<span class="source-line-no">091</span><span id="line-91">                                                throw new ScriptException("jessop declaration " + attrName + "=\"" + attrValue +</span>
+<span class="source-line-no">092</span><span id="line-92">                                                        "\" is not permitted in restricted scripts", null, line);</span>
+<span class="source-line-no">093</span><span id="line-93">                                        }</span>
+<span class="source-line-no">094</span><span id="line-94">                                }</span>
+<span class="source-line-no">095</span><span id="line-95">                                if (attrName.equals("language")) {</span>
+<span class="source-line-no">096</span><span id="line-96">                                        // change the JessopScriptBuilder based on the language</span>
+<span class="source-line-no">097</span><span id="line-97">                                        // the registry of ScriptBuilders is kept in the EngineFactory</span>
+<span class="source-line-no">098</span><span id="line-98">                                        JessopScriptEngineFactory jsf = (JessopScriptEngineFactory) tokeniser.jse.getFactory();</span>
+<span class="source-line-no">099</span><span id="line-99">                                        JessopScriptBuilder newBuilder = jsf.getJessopScriptBuilderForLanguage(attrValue);</span>
+<span class="source-line-no">100</span><span id="line-100">                                        newBuilder.setPrintWriter(pw);</span>
+<span class="source-line-no">101</span><span id="line-101">                                        newBuilder.setTokeniserAndDeclarations(tokeniser, declarations);   // pass on tokeniser state and declarations to new jsb</span>
+<span class="source-line-no">102</span><span id="line-102">                                        tokeniser.setJessopScriptBuilder(newBuilder);       // tokeniser should use this jsb from this point on</span>
+<span class="source-line-no">103</span><span id="line-103">                                        // should probably wait until all attributes are parsed, but hey</span>
+<span class="source-line-no">104</span><span id="line-104">                                        //if (declarations.engine==null) { </span>
+<span class="source-line-no">105</span><span id="line-105">                                                declarations.engine = newBuilder.getDefaultScriptEngineName();</span>
+<span class="source-line-no">106</span><span id="line-106">                                                declarations.exceptionConverter = newBuilder.getDefaultExceptionConverterClassName();</span>
+<span class="source-line-no">107</span><span id="line-107">                                                declarations.bindingsConverter = newBuilder.getDefaultBindingsConverterClassName();</span>
+<span class="source-line-no">108</span><span id="line-108">                                        //}</span>
+<span class="source-line-no">109</span><span id="line-109">                                        </span>
+<span class="source-line-no">110</span><span id="line-110">                                        /*</span>
+<span class="source-line-no">111</span><span id="line-111">                                        JessopScriptBuilder newBuilder;</span>
+<span class="source-line-no">112</span><span id="line-112">                                        if (attrValue.equals("javascript")) {</span>
+<span class="source-line-no">113</span><span id="line-113">                                                newBuilder = new JavascriptJessopScriptBuilder(); </span>
+<span class="source-line-no">114</span><span id="line-114">                                                newBuilder.setPrintWriter(pw);</span>
+<span class="source-line-no">115</span><span id="line-115">                                                newBuilder.setTokeniser(tokeniser, declarations);   // pass on tokeniser state and declarations to new jsb</span>
+<span class="source-line-no">116</span><span id="line-116">                                                tokeniser.setJessopScriptBuilder(newBuilder);       // tokeniser should use this jsb from this point on</span>
+<span class="source-line-no">117</span><span id="line-117">                                                if (declarations.engine==null) { declarations.engine = "rhino"; }  // default engine for javascript</span>
+<span class="source-line-no">118</span><span id="line-118">        </span>
+<span class="source-line-no">119</span><span id="line-119">                                        } else if (attrValue.equals("java")) {</span>
+<span class="source-line-no">120</span><span id="line-120">                                                newBuilder = new JavaJessopScriptBuilder(); </span>
+<span class="source-line-no">121</span><span id="line-121">                                                newBuilder.setPrintWriter(pw);</span>
+<span class="source-line-no">122</span><span id="line-122">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
+<span class="source-line-no">123</span><span id="line-123">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
+<span class="source-line-no">124</span><span id="line-124">                                                if (declarations.engine==null) { declarations.engine = "beanshell"; }  // default engine for java</span>
+<span class="source-line-no">125</span><span id="line-125">        </span>
+<span class="source-line-no">126</span><span id="line-126">                                        } else if (attrValue.equals("lua")) {</span>
+<span class="source-line-no">127</span><span id="line-127">                                                newBuilder = new LuaJessopScriptBuilder(); </span>
+<span class="source-line-no">128</span><span id="line-128">                                                newBuilder.setPrintWriter(pw);</span>
+<span class="source-line-no">129</span><span id="line-129">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
+<span class="source-line-no">130</span><span id="line-130">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
+<span class="source-line-no">131</span><span id="line-131">                                                if (declarations.engine==null) { declarations.engine = "luaj"; }  // default engine for lua</span>
+<span class="source-line-no">132</span><span id="line-132">        </span>
+<span class="source-line-no">133</span><span id="line-133">                                        } else if (attrValue.equals("python") || attrValue.equals("python2")) {</span>
+<span class="source-line-no">134</span><span id="line-134">                                                newBuilder = new Python2JessopScriptBuilder(); </span>
+<span class="source-line-no">135</span><span id="line-135">                                                newBuilder.setPrintWriter(pw);</span>
+<span class="source-line-no">136</span><span id="line-136">                                                newBuilder.setTokeniser(tokeniser, declarations);   </span>
+<span class="source-line-no">137</span><span id="line-137">                                                tokeniser.setJessopScriptBuilder(newBuilder);       </span>
+<span class="source-line-no">138</span><span id="line-138">                                                if (declarations.engine==null) { declarations.engine = "jython"; }  // default engine for lua</span>
+<span class="source-line-no">139</span><span id="line-139">        </span>
+<span class="source-line-no">140</span><span id="line-140">                                        } else {</span>
+<span class="source-line-no">141</span><span id="line-141">                                                throw new IllegalArgumentException("Unknown language '" + attrValue + "'");</span>
+<span class="source-line-no">142</span><span id="line-142">                                        }</span>
+<span class="source-line-no">143</span><span id="line-143">                                        */</span>
+<span class="source-line-no">144</span><span id="line-144">                                        </span>
+<span class="source-line-no">145</span><span id="line-145">                                } else if (attrName.equals("engine")) {</span>
+<span class="source-line-no">146</span><span id="line-146">                                        // if we're changing engines, this will reset the default exception converter.</span>
+<span class="source-line-no">147</span><span id="line-147">                                        // we may want to keep a registry of engine names -&gt; ExceptionConverters</span>
+<span class="source-line-no">148</span><span id="line-148">                                        // at a later stage</span>
+<span class="source-line-no">149</span><span id="line-149">                                        if (!attrValue.equals(declarations.getEngine())) {</span>
+<span class="source-line-no">150</span><span id="line-150">                                                declarations.setExceptionConverter(null);</span>
+<span class="source-line-no">151</span><span id="line-151">                                        }</span>
+<span class="source-line-no">152</span><span id="line-152">                                        declarations.setEngine(attrValue);</span>
+<span class="source-line-no">153</span><span id="line-153">                                        </span>
+<span class="source-line-no">154</span><span id="line-154">                                } else if (attrName.equals("suppressEol")) {</span>
+<span class="source-line-no">155</span><span id="line-155">                                        declarations.setSuppressEol(Boolean.valueOf(attrValue));</span>
+<span class="source-line-no">156</span><span id="line-156">        </span>
+<span class="source-line-no">157</span><span id="line-157">                                } else if (attrName.equals("compileTarget")) {</span>
+<span class="source-line-no">158</span><span id="line-158">                                        declarations.setCompileTarget(Boolean.valueOf(attrValue));</span>
+<span class="source-line-no">159</span><span id="line-159">        </span>
+<span class="source-line-no">160</span><span id="line-160">                                } else if (attrName.equals("filename")) {</span>
+<span class="source-line-no">161</span><span id="line-161">                                        declarations.setFilename(attrValue);</span>
+<span class="source-line-no">162</span><span id="line-162">        </span>
+<span class="source-line-no">163</span><span id="line-163">                                } else if (attrName.equals("exceptionConverter")) {</span>
+<span class="source-line-no">164</span><span id="line-164">                                        declarations.setExceptionConverter(attrValue);</span>
+<span class="source-line-no">165</span><span id="line-165">        </span>
+<span class="source-line-no">166</span><span id="line-166">                                } else if (attrName.equals("bindingsConverter")) {</span>
+<span class="source-line-no">167</span><span id="line-167">                                        declarations.setBindingsConverter(attrValue);</span>
+<span class="source-line-no">168</span><span id="line-168">        </span>
+<span class="source-line-no">169</span><span id="line-169">                                }</span>
+<span class="source-line-no">170</span><span id="line-170">                                logger.debug("Found attr " + m.group(1) + "," + m.group(2));</span>
+<span class="source-line-no">171</span><span id="line-171">                        }</span>
+<span class="source-line-no">172</span><span id="line-172">                }</span>
+<span class="source-line-no">173</span><span id="line-173">        }</span>
+<span class="source-line-no">174</span><span id="line-174">        </span>
+<span class="source-line-no">175</span><span id="line-175">        @Override</span>
+<span class="source-line-no">176</span><span id="line-176">        public abstract void emitText(int line, String s);</span>
+<span class="source-line-no">177</span><span id="line-177">        </span>
+<span class="source-line-no">178</span><span id="line-178">        @Override</span>
+<span class="source-line-no">179</span><span id="line-179">        public abstract void emitExpression(int line, String s);</span>
+<span class="source-line-no">180</span><span id="line-180">        </span>
+<span class="source-line-no">181</span><span id="line-181">        @Override</span>
+<span class="source-line-no">182</span><span id="line-182">        public abstract void emitScriptlet(int line, String s);</span>
+<span class="source-line-no">183</span><span id="line-183">        </span>
+<span class="source-line-no">184</span><span id="line-184">        @Override</span>
+<span class="source-line-no">185</span><span id="line-185">        public String getDefaultExceptionConverterClassName() {</span>
+<span class="source-line-no">186</span><span id="line-186">                return null;</span>
+<span class="source-line-no">187</span><span id="line-187">        }</span>
+<span class="source-line-no">188</span><span id="line-188"></span>
+<span class="source-line-no">189</span><span id="line-189">        @Override</span>
+<span class="source-line-no">190</span><span id="line-190">        public String getDefaultBindingsConverterClassName() {</span>
+<span class="source-line-no">191</span><span id="line-191">                return null;</span>
+<span class="source-line-no">192</span><span id="line-192">        }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">        /** Conditionally remove the first newline from the supplied string.</span>
+<span class="source-line-no">195</span><span id="line-195">         * </span>
+<span class="source-line-no">196</span><span id="line-196">         * &lt;p&gt;This method is used to perform &lt;code&gt;suppressEol&lt;/code&gt; declaration processing.</span>
+<span class="source-line-no">197</span><span id="line-197">         * </span>
+<span class="source-line-no">198</span><span id="line-198">         * &lt;p&gt;When the &lt;code&gt;suppressEol&lt;/code&gt; declaration is &lt;code&gt;true&lt;/code&gt;, and the text to be emitted by the output script</span>
+<span class="source-line-no">199</span><span id="line-199">         * immediately follows a scriptlet and begins with a newline (or whitespace followed by a newline), </span>
+<span class="source-line-no">200</span><span id="line-200">         * then we want to remove that (whitespace and) newline.</span>
+<span class="source-line-no">201</span><span id="line-201">         * </span>
+<span class="source-line-no">202</span><span id="line-202">         * &lt;p&gt;If there are non-whitespace characters before the first newline, then it is not suppressed.</span>
+<span class="source-line-no">203</span><span id="line-203">         * </span>
+<span class="source-line-no">204</span><span id="line-204">         * @param s text which is to be emitted by the output script</span>
+<span class="source-line-no">205</span><span id="line-205">         * @param suppressEol if true, remove the beginning whitespace and newline, if it exists.</span>
+<span class="source-line-no">206</span><span id="line-206">         * </span>
+<span class="source-line-no">207</span><span id="line-207">         * @return the supplied string, with the first newline conditionally removed</span>
+<span class="source-line-no">208</span><span id="line-208">         */</span>
+<span class="source-line-no">209</span><span id="line-209">        protected String suppressEol(String s, boolean suppressEol) {</span>
+<span class="source-line-no">210</span><span id="line-210">                // ok. if s starts with a newline, </span>
+<span class="source-line-no">211</span><span id="line-211">                // *and* suppressEol is true,</span>
+<span class="source-line-no">212</span><span id="line-212">                // *and* this text is being emitted on a line that has nothing but expressions (and whitespace), </span>
+<span class="source-line-no">213</span><span id="line-213">                // then suppress the newline.</span>
+<span class="source-line-no">214</span><span id="line-214">                if (s.indexOf("\n")!=-1 &amp;&amp; suppressEol) {</span>
+<span class="source-line-no">215</span><span id="line-215">                        boolean isFirstLineJustWhitespace = true;</span>
+<span class="source-line-no">216</span><span id="line-216">                        int pos = 0;</span>
+<span class="source-line-no">217</span><span id="line-217">                        while (pos&lt;s.length() &amp;&amp; isFirstLineJustWhitespace) {</span>
+<span class="source-line-no">218</span><span id="line-218">                                char ch = s.charAt(pos);</span>
+<span class="source-line-no">219</span><span id="line-219">                                if (ch=='\n') { pos++; break; }</span>
+<span class="source-line-no">220</span><span id="line-220">                                if (!Character.isWhitespace(ch)) { isFirstLineJustWhitespace = false; break; }</span>
+<span class="source-line-no">221</span><span id="line-221">                                pos++;</span>
+<span class="source-line-no">222</span><span id="line-222">                        }</span>
+<span class="source-line-no">223</span><span id="line-223">                        if (isFirstLineJustWhitespace) {</span>
+<span class="source-line-no">224</span><span id="line-224">                                s = s.substring(pos);</span>
+<span class="source-line-no">225</span><span id="line-225">                        }</span>
+<span class="source-line-no">226</span><span id="line-226">                }</span>
+<span class="source-line-no">227</span><span id="line-227">                return s;</span>
+<span class="source-line-no">228</span><span id="line-228">        }</span>
+<span class="source-line-no">229</span><span id="line-229">}</span>
 
 
 

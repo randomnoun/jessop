@@ -4,28 +4,28 @@
 -encoding
 'UTF-8'
 -overview
-'C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/src/main/javadoc/overview.html'
+'C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/src/main/javadoc/overview.html'
 -protected
 -source
 '25'
 -sourcepath
-'C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/src/main/java;C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/target/generated-sources/annotations;C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/src/main/javadoc'
+'C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/src/main/java;C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/target/generated-sources/annotations;C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/src/main/javadoc'
 -author
 -bottom
 'Copyright &#169; 2016-09-16&#x2013;2026 <a href="http://www.randomnoun.com">randomnoun</a>. All rights reserved.'
 -charset
 'UTF-8'
 -d
-'C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/target/site/apidocs'
+'C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/target/site/apidocs'
 -docencoding
 'UTF-8'
 -docfilessubdirs
 -doctitle
-'Jessop 2.0.6 API'
+'Jessop 2.1.0 API'
 -linksource
 -stylesheetfile
-'C:/Users/knoxg/workspace-2025-12-randomnoun/git/jessop/target/checkout/src/main/javadoc/stylesheet.css'
+'C:/Users/knoxg/workspace-2026-06-randomnoun/git/jessop/target/checkout/src/main/javadoc/stylesheet.css'
 -use
 -version
 -windowtitle
-'Jessop 2.0.6 API'
+'Jessop 2.1.0 API'

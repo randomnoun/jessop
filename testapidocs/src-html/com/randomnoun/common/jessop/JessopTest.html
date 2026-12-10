@@ -139,66 +139,70 @@
 <span class="source-line-no">126</span><span id="line-126">        </span>
 <span class="source-line-no">127</span><span id="line-127">        public void testJessopCompile() throws ScriptException {</span>
 <span class="source-line-no">128</span><span id="line-128">                Compilable engine = (Compilable) new ScriptEngineManager().getEngineByName("jessop");</span>
-<span class="source-line-no">129</span><span id="line-129">                if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }</span>
-<span class="source-line-no">130</span><span id="line-130">                </span>
-<span class="source-line-no">131</span><span id="line-131">                CompiledScript script = engine.compile(JAVASCRIPT_COUNTING_SCRIPT);</span>
+<span class="source-line-no">129</span><span id="line-129">                // these tests use non-javascript languages and java interop, so are run as trusted scripts</span>
+<span class="source-line-no">130</span><span id="line-130">                ((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);</span>
+<span class="source-line-no">131</span><span id="line-131">                if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }</span>
 <span class="source-line-no">132</span><span id="line-132">                </span>
-<span class="source-line-no">133</span><span id="line-133">                JessopCompiledScript jessopScript = (JessopCompiledScript) script;</span>
-<span class="source-line-no">134</span><span id="line-134">                logger.info("Start source");</span>
-<span class="source-line-no">135</span><span id="line-135">                logger.info(jessopScript.getSource());</span>
-<span class="source-line-no">136</span><span id="line-136">                logger.info("End source");</span>
-<span class="source-line-no">137</span><span id="line-137">                </span>
-<span class="source-line-no">138</span><span id="line-138">        }</span>
-<span class="source-line-no">139</span><span id="line-139"></span>
-<span class="source-line-no">140</span><span id="line-140">        public void _testScript(String input) throws ScriptException {</span>
-<span class="source-line-no">141</span><span id="line-141">                ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");</span>
-<span class="source-line-no">142</span><span id="line-142">                if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }</span>
-<span class="source-line-no">143</span><span id="line-143">                logger.info("jessop input: " + input);</span>
-<span class="source-line-no">144</span><span id="line-144">                logger.info("target language source: " + getSource(engine, input));</span>
-<span class="source-line-no">145</span><span id="line-145">                logger.info("Start eval");</span>
-<span class="source-line-no">146</span><span id="line-146">                engine.eval(input);</span>
-<span class="source-line-no">147</span><span id="line-147">                logger.info("End eval");</span>
-<span class="source-line-no">148</span><span id="line-148">        }</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">        public void testJessopJavascript() throws ScriptException {</span>
-<span class="source-line-no">151</span><span id="line-151">                _testScript(JAVASCRIPT_COUNTING_SCRIPT);</span>
+<span class="source-line-no">133</span><span id="line-133">                CompiledScript script = engine.compile(JAVASCRIPT_COUNTING_SCRIPT);</span>
+<span class="source-line-no">134</span><span id="line-134">                </span>
+<span class="source-line-no">135</span><span id="line-135">                JessopCompiledScript jessopScript = (JessopCompiledScript) script;</span>
+<span class="source-line-no">136</span><span id="line-136">                logger.info("Start source");</span>
+<span class="source-line-no">137</span><span id="line-137">                logger.info(jessopScript.getSource());</span>
+<span class="source-line-no">138</span><span id="line-138">                logger.info("End source");</span>
+<span class="source-line-no">139</span><span id="line-139">                </span>
+<span class="source-line-no">140</span><span id="line-140">        }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">        public void _testScript(String input) throws ScriptException {</span>
+<span class="source-line-no">143</span><span id="line-143">                ScriptEngine engine = new ScriptEngineManager().getEngineByName("jessop");</span>
+<span class="source-line-no">144</span><span id="line-144">                // these tests use non-javascript languages and java interop, so are run as trusted scripts</span>
+<span class="source-line-no">145</span><span id="line-145">                ((ScriptEngine) engine).put(JessopScriptEngine.JESSOP_GRAAL_HOST_ACCESS, org.graalvm.polyglot.HostAccess.ALL);</span>
+<span class="source-line-no">146</span><span id="line-146">                if (engine==null) { throw new IllegalStateException("Missing engine 'jessop'"); }</span>
+<span class="source-line-no">147</span><span id="line-147">                logger.info("jessop input: " + input);</span>
+<span class="source-line-no">148</span><span id="line-148">                logger.info("target language source: " + getSource(engine, input));</span>
+<span class="source-line-no">149</span><span id="line-149">                logger.info("Start eval");</span>
+<span class="source-line-no">150</span><span id="line-150">                engine.eval(input);</span>
+<span class="source-line-no">151</span><span id="line-151">                logger.info("End eval");</span>
 <span class="source-line-no">152</span><span id="line-152">        }</span>
 <span class="source-line-no">153</span><span id="line-153"></span>
-<span class="source-line-no">154</span><span id="line-154">        public void testJessopLua() throws ScriptException {</span>
-<span class="source-line-no">155</span><span id="line-155">                _testScript(LUA_COUNTING_SCRIPT);</span>
+<span class="source-line-no">154</span><span id="line-154">        public void testJessopJavascript() throws ScriptException {</span>
+<span class="source-line-no">155</span><span id="line-155">                _testScript(JAVASCRIPT_COUNTING_SCRIPT);</span>
 <span class="source-line-no">156</span><span id="line-156">        }</span>
 <span class="source-line-no">157</span><span id="line-157"></span>
-<span class="source-line-no">158</span><span id="line-158">        public void testJessopPython1() throws ScriptException {</span>
-<span class="source-line-no">159</span><span id="line-159">                </span>
-<span class="source-line-no">160</span><span id="line-160">                // -Dpython.console.encoding=UTF-8</span>
-<span class="source-line-no">161</span><span id="line-161">                // see http://stackoverflow.com/questions/30443537/how-do-i-fix-unsupportedcharsetexception-in-eclipse-kepler-luna-with-jython-pyde</span>
-<span class="source-line-no">162</span><span id="line-162">                System.setProperty("python.console.encoding", "UTF-8");</span>
-<span class="source-line-no">163</span><span id="line-163">                _testScript(PYTHON_COUNTING_SCRIPT_1);</span>
-<span class="source-line-no">164</span><span id="line-164">        }</span>
-<span class="source-line-no">165</span><span id="line-165"></span>
-<span class="source-line-no">166</span><span id="line-166">        public void testJessopPython2() throws ScriptException {</span>
-<span class="source-line-no">167</span><span id="line-167">                // -Dpython.console.encoding=UTF-8</span>
-<span class="source-line-no">168</span><span id="line-168">                // see http://stackoverflow.com/questions/30443537/how-do-i-fix-unsupportedcharsetexception-in-eclipse-kepler-luna-with-jython-pyde</span>
-<span class="source-line-no">169</span><span id="line-169">                System.setProperty("python.console.encoding", "UTF-8");</span>
-<span class="source-line-no">170</span><span id="line-170">                _testScript(PYTHON_COUNTING_SCRIPT_2);</span>
-<span class="source-line-no">171</span><span id="line-171">        }</span>
-<span class="source-line-no">172</span><span id="line-172">        </span>
-<span class="source-line-no">173</span><span id="line-173">        public void testJessopBeanshell() throws ScriptException {</span>
-<span class="source-line-no">174</span><span id="line-174">                _testScript(JAVA_COUNTING_SCRIPT);</span>
+<span class="source-line-no">158</span><span id="line-158">        public void testJessopLua() throws ScriptException {</span>
+<span class="source-line-no">159</span><span id="line-159">                _testScript(LUA_COUNTING_SCRIPT);</span>
+<span class="source-line-no">160</span><span id="line-160">        }</span>
+<span class="source-line-no">161</span><span id="line-161"></span>
+<span class="source-line-no">162</span><span id="line-162">        public void testJessopPython1() throws ScriptException {</span>
+<span class="source-line-no">163</span><span id="line-163">                </span>
+<span class="source-line-no">164</span><span id="line-164">                // -Dpython.console.encoding=UTF-8</span>
+<span class="source-line-no">165</span><span id="line-165">                // see http://stackoverflow.com/questions/30443537/how-do-i-fix-unsupportedcharsetexception-in-eclipse-kepler-luna-with-jython-pyde</span>
+<span class="source-line-no">166</span><span id="line-166">                System.setProperty("python.console.encoding", "UTF-8");</span>
+<span class="source-line-no">167</span><span id="line-167">                _testScript(PYTHON_COUNTING_SCRIPT_1);</span>
+<span class="source-line-no">168</span><span id="line-168">        }</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">        public void testJessopPython2() throws ScriptException {</span>
+<span class="source-line-no">171</span><span id="line-171">                // -Dpython.console.encoding=UTF-8</span>
+<span class="source-line-no">172</span><span id="line-172">                // see http://stackoverflow.com/questions/30443537/how-do-i-fix-unsupportedcharsetexception-in-eclipse-kepler-luna-with-jython-pyde</span>
+<span class="source-line-no">173</span><span id="line-173">                System.setProperty("python.console.encoding", "UTF-8");</span>
+<span class="source-line-no">174</span><span id="line-174">                _testScript(PYTHON_COUNTING_SCRIPT_2);</span>
 <span class="source-line-no">175</span><span id="line-175">        }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">        /*</span>
-<span class="source-line-no">178</span><span id="line-178">        public void testJessopJRuby() throws ScriptException {</span>
-<span class="source-line-no">179</span><span id="line-179">                _testScript(RUBY_COUNTING_SCRIPT);</span>
-<span class="source-line-no">180</span><span id="line-180">        }</span>
-<span class="source-line-no">181</span><span id="line-181">        */</span>
-<span class="source-line-no">182</span><span id="line-182">        </span>
-<span class="source-line-no">183</span><span id="line-183">        public void testLisp() throws ScriptException {</span>
-<span class="source-line-no">184</span><span id="line-184">                _testScript(LISP_COUNTING_SCRIPT);</span>
-<span class="source-line-no">185</span><span id="line-185">        }</span>
-<span class="source-line-no">186</span><span id="line-186"></span>
-<span class="source-line-no">187</span><span id="line-187">        </span>
-<span class="source-line-no">188</span><span id="line-188">}</span>
+<span class="source-line-no">176</span><span id="line-176">        </span>
+<span class="source-line-no">177</span><span id="line-177">        public void testJessopBeanshell() throws ScriptException {</span>
+<span class="source-line-no">178</span><span id="line-178">                _testScript(JAVA_COUNTING_SCRIPT);</span>
+<span class="source-line-no">179</span><span id="line-179">        }</span>
+<span class="source-line-no">180</span><span id="line-180"></span>
+<span class="source-line-no">181</span><span id="line-181">        /*</span>
+<span class="source-line-no">182</span><span id="line-182">        public void testJessopJRuby() throws ScriptException {</span>
+<span class="source-line-no">183</span><span id="line-183">                _testScript(RUBY_COUNTING_SCRIPT);</span>
+<span class="source-line-no">184</span><span id="line-184">        }</span>
+<span class="source-line-no">185</span><span id="line-185">        */</span>
+<span class="source-line-no">186</span><span id="line-186">        </span>
+<span class="source-line-no">187</span><span id="line-187">        public void testLisp() throws ScriptException {</span>
+<span class="source-line-no">188</span><span id="line-188">                _testScript(LISP_COUNTING_SCRIPT);</span>
+<span class="source-line-no">189</span><span id="line-189">        }</span>
+<span class="source-line-no">190</span><span id="line-190"></span>
+<span class="source-line-no">191</span><span id="line-191">        </span>
+<span class="source-line-no">192</span><span id="line-192">}</span>
 
 
 
