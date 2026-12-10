@@ -1,3 +1,3 @@
 ## Updates
 
-* reuse graal engine between invocations
+* restrict graal engines by default

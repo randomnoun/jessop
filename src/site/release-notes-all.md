@@ -1,3 +1,9 @@
+# 2.1.0
+
+## Updates
+
+* restrict graal engines by default
+
 # 2.0.6
 
 ## Updates
